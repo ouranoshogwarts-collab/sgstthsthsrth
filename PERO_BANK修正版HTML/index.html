@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1d32">
+<title>PERO BANK | Namename Banking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1d32;--navy2:#122b46;--navy3:#1b3c5d;--gold:#d6b46a;--gold-light:#f0d99f;--bg:#f3f6fa;--ink:#19283a;--muted:#7b8999;--line:#e5eaf0;--green:#16845b;--red:#bd4b55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans","Noto Sans JP",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--navy)}
+.hero{padding:clamp(30px,7vw,100px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(circle at 15% 20%,#254766 0,transparent 34%),linear-gradient(145deg,#0b1d32,#102b47 70%,#173a5b)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:2px}.brand-mark{width:42px;height:42px;border:1px solid #bda36a;color:var(--gold-light);display:grid;place-items:center;border-radius:12px;font-size:20px}
+.hero-copy h1{font-size:clamp(40px,5vw,68px);line-height:1.08;margin:0 0 20px;letter-spacing:-2px}.hero-copy h1 span{color:var(--gold-light)}.hero-copy p{max-width:430px;color:#b8c7d7;line-height:1.9;font-size:14px}.hero-foot{font-size:11px;color:#8298ae;letter-spacing:1.5px}
+.auth-side{display:grid;place-items:center;padding:28px;background:#f7f9fc}.login-card{width:min(420px,100%);padding:38px;background:#fff;border:1px solid #e8edf3;border-radius:22px;box-shadow:0 18px 60px #06182a12}.login-card h2{margin:0 0 8px;color:var(--navy);font-size:25px}.muted{color:var(--muted)}.sub{font-size:13px;margin:0 0 28px}
+.field{margin:17px 0}.field label{display:block;font-size:12px;font-weight:700;color:#536477;margin-bottom:8px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #dce3eb;border-radius:10px;outline:none;background:#fbfcfe;color:var(--ink)}.field input:focus,.field select:focus{border-color:#b99a58;box-shadow:0 0 0 3px #d6b46a22}
+.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:700;transition:.18s}.primary{background:var(--navy2);color:#fff;width:100%}.primary:hover{background:#1d4267}.gold{background:linear-gradient(110deg,#c5a35d,#e6ce91);color:#17283b}.ghost{background:#edf2f7;color:var(--navy2)}.danger{background:#fff0f0;color:var(--red)}.btn:disabled{opacity:.55;cursor:wait}
+.error{color:var(--red);font-size:12px;line-height:1.6;min-height:18px;margin:10px 0}.hint{font-size:11px;line-height:1.8;color:var(--muted);margin-top:18px}
+.topbar{height:74px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));box-shadow:0 4px 20px #07182a18}.topbar .brand{font-size:14px}.top-actions{display:flex;align-items:center;gap:12px}.role{font-size:11px;color:#d7e0e9;background:#ffffff12;padding:9px 13px;border-radius:30px}
+.container{width:min(1120px,calc(100% - 36px));margin:36px auto 64px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:2px;color:#9b7d40;font-weight:700}.welcome h1{font-size:27px;margin:7px 0 0;color:var(--navy)}.welcome p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.balance{position:relative;overflow:hidden;background:linear-gradient(115deg,#102942,#173e61 75%,#1d4a70);border-radius:20px;padding:30px 34px;color:#fff;box-shadow:0 16px 36px #0b29441c}.balance:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff16;border-radius:50%;right:-65px;top:-140px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}.balance-label{font-size:11px;letter-spacing:2px;color:#c1cfdd}.amount{font-size:clamp(40px,6vw,58px);font-weight:700;letter-spacing:-2px;margin:10px 0 4px}.amount small{font-size:20px;color:var(--gold-light);letter-spacing:0}.balance-note{font-size:12px;color:#b8c7d7}.balance-bottom{display:flex;justify-content:space-between;align-items:end;margin-top:27px;gap:18px}.meta{font-size:11px;color:#d2dce6;line-height:1.9}.meta strong{color:#fff}.gold-line{width:42px;height:3px;background:var(--gold);border-radius:3px;margin-bottom:10px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 13px}.section-head h2{font-size:16px;color:var(--navy);margin:0}.section-head span{font-size:10px;color:var(--muted);letter-spacing:1px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.transaction{display:flex;align-items:center;justify-content:space-between;padding:16px 19px;border-bottom:1px solid #edf0f4;gap:12px}.transaction:last-child{border-bottom:0}.tx-left{display:flex;align-items:center;gap:12px}.tx-icon{width:36px;height:36px;border-radius:11px;background:#f1f4f8;color:var(--navy2);display:grid;place-items:center}.tx-title{font-size:13px;font-weight:700}.tx-date{font-size:11px;color:var(--muted);margin-top:4px}.tx-amount{font-size:14px;font-weight:700;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:32px;text-align:center;color:var(--muted);font-size:13px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.admin-card{padding:21px}.admin-card h3{font-size:15px;color:var(--navy);margin:0 0 14px}.admin-card .field{margin:12px 0}.admin-card .btn{margin-top:6px}.notice{background:#fff8e9;border:1px solid #f0dfb8;color:#785f2c;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.7;margin:14px 0}
+.table-wrap{overflow:auto}.users-table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}.users-table th,.users-table td{text-align:left;padding:13px 15px;border-bottom:1px solid #edf0f4}.users-table th{font-size:10px;letter-spacing:1px;color:#718095;background:#fafbfd}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#eaf6f0;color:var(--green);font-size:10px}
+.footer{text-align:center;font-size:10px;color:#9aa5b2;margin-top:32px}
+@media(max-width:760px){.auth{grid-template-columns:1fr}.hero{min-height:250px;padding:26px}.hero-copy h1{font-size:39px}.hero-copy p{font-size:12px;margin:8px 0}.hero-foot{display:none}.auth-side{padding:20px}.login-card{padding:27px}.topbar{height:66px;padding:0 15px}.container{margin:25px auto 45px;width:calc(100% - 28px)}.welcome{align-items:flex-start;flex-direction:column}.balance{padding:24px 21px}.balance-bottom{align-items:flex-start;flex-direction:column}.admin-grid{grid-template-columns:1fr}.role{display:none}}
+</style>
+</head>
+<body>
+<section id="loginView" class="auth">
+  <div class="hero">
+    <div class="brand"><div class="brand-mark">P</div><span>PERO BANK</span></div>
+    <div class="hero-copy"><h1>Banking,<br><span>made simple.</span></h1><p>Namenameを管理する、あなたのためのオンラインバンク。口座残高と取引履歴をいつでも確認できます。</p></div>
+    <div class="hero-foot">PERO BANK · NAMENAME BANKING</div>
+  </div>
+  <div class="auth-side">
+    <form id="loginForm" class="login-card">
+      <h2>おかえりなさい</h2><p class="sub muted">口座番号とパスワードでログイン</p>
+      <div class="field"><label for="accountNumber">口座番号</label><input id="accountNumber" autocomplete="username" placeholder="PB-000001" required maxlength="30"></div>
+      <div class="field"><label for="password">パスワード</label><input id="password" type="password" autocomplete="current-password" placeholder="パスワードを入力" required></div>
+      <button id="loginButton" class="btn primary" type="submit">ログイン</button><div id="loginError" class="error" role="alert"></div>
+      <p class="hint">アカウントは管理者から発行されます。新規登録はできません。ログイン情報を忘れた場合は、PERO BANK管理者にお問い合わせください。</p>
+    </form>
+  </div>
+</section>
+
+<section id="bankView" class="hidden">
+  <header class="topbar"><div class="brand"><div class="brand-mark">P</div><span>PERO BANK</span></div><div class="top-actions"><button id="adminToggleButton" class="btn ghost" style="padding:9px 13px;font-size:12px">管理者メニュー</button><span id="roleBadge" class="role">ACCOUNT HOLDER</span><button id="logoutButton" class="btn ghost" style="padding:9px 13px;font-size:12px">ログアウト</button></div></header>
+  <main class="container">
+    <div class="welcome"><div><div class="eyebrow">YOUR PRIVATE BANK</div><h1 id="welcomeName">マイアカウント</h1><p>Namename口座のご利用状況</p></div><div class="muted" style="font-size:11px">PERO BANK / ONLINE</div></div>
+    <section class="balance"><div class="balance-label">AVAILABLE BALANCE</div><div class="amount"><span id="balanceValue">—</span> <small>N</small></div><div class="balance-note">Namename · PERO BANK</div><div class="balance-bottom"><div class="meta"><div class="gold-line"></div>ACCOUNT HOLDER　<strong id="holderName">—</strong><br>ACCOUNT NUMBER　<strong id="holderAccount">—</strong></div><div class="meta" style="text-align:right">ACCOUNT STATUS<br><strong>● ACTIVE</strong></div></div></section>
+    <div class="section-head"><h2>取引履歴</h2><span>TRANSACTION HISTORY</span></div><div id="historyList" class="panel"><div class="empty">読み込み中...</div></div>
+    <section id="adminArea" class="hidden">
+      <div class="section-head"><h2>管理者コントロール</h2><span>ADMINISTRATION</span></div>
+      <div class="notice">管理者専用パスワードが必要です。一般ユーザーには共有しないでください。</div>
+      <div class="admin-grid">
+        <form id="createForm" class="panel admin-card">
+          <h3>新規口座を発行</h3>
+          <div class="field"><label for="newPassword">初期パスワード（8文字以上）</label><input id="newPassword" type="password" required minlength="8" placeholder="初期パスワード"></div>
+          <button id="createButton" class="btn primary" type="submit">50 Nで口座を発行</button><div id="createError" class="error"></div>
+        </form>
+        <form id="adjustForm" class="panel admin-card">
+          <h3>残高を調整</h3>
+          <div class="field"><label for="targetAccount">対象口座番号</label><input id="targetAccount" required placeholder="PB-000001"></div>
+          <div class="field"><label for="adjustAmount">増減額（N）※減額はマイナス</label><input id="adjustAmount" type="number" step="1" required placeholder="例：100 / -20"></div>
+          <div class="field"><label for="adjustNote">メモ</label><input id="adjustNote" maxlength="100" placeholder="例：運営からの付与"></div>
+          <button id="adjustButton" class="btn gold" type="submit">残高を変更</button><div id="adjustError" class="error"></div>
+        </form>
+      </div>
+      <p class="hint">現在のGASプログラムには全口座一覧を取得する機能がないため、この画面では表示していません。</p>
+    </section>
+    <div class="footer">PERO BANK · Namename is a fictional in-site currency, not real money.</div>
+  </main>
+</section>
+
+<script>
+/*
+ * Google Apps Script のウェブアプリURLを設定してください。
+ * 例: https://script.google.com/macros/s/xxxxxxxx/exec
+ */
+const API_URL = "https://script.google.com/macros/s/AKfycbwypkVvjTCmlstKa7xhQtbKZIs775kXVQdV95gyo_rAZnkHiDnWq6kqz0FwdALpD1xVvg/exec";
+
+const $ = id => document.getElementById(id);
+let sessionToken = sessionStorage.getItem("peroSession") || "";
+let activeProfile = null;
+
+function setError(id, message=""){ $(id).textContent = message; }
+function formatN(value){ return Number(value || 0).toLocaleString("ja-JP"); }
+function escapeHtml(value){ return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function dateLabel(value){
+  if(!value) return "日時未設定";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString("ja-JP");
+}
+function showLogin(){
+  $("loginView").classList.remove("hidden");
+  $("bankView").classList.add("hidden");
+}
+function showBank(){
+  $("loginView").classList.add("hidden");
+  $("bankView").classList.remove("hidden");
+}
+async function api(action, data={}){
+  if(!API_URL.startsWith("https://script.google.com/")) {
+    throw new Error("API_URLにGoogle Apps ScriptのウェブアプリURLを設定してください。");
+  }
+  // text/plainを使い、ブラウザの不要なプリフライトを避ける
+  const response = await fetch(API_URL, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({action, token:sessionToken, ...data})
+  });
+  if(!response.ok) throw new Error("サーバーとの通信に失敗しました。");
+  const result = await response.json();
+  if(!result || result.success !== true) {
+    throw new Error(result?.error || result?.message || "処理に失敗しました。");
+  }
+  return result;
+}
+function renderHistory(items=[]){
+  const list = $("historyList");
+  if(!items.length){ list.innerHTML='<div class="empty">取引履歴はまだありません。</div>'; return; }
+  list.innerHTML = items.map(item=>{
+    const amount=Number(item.amount||0), positive=amount>=0;
+    return `<div class="transaction"><div class="tx-left"><div class="tx-icon">${positive?"＋":"−"}</div><div><div class="tx-title">${escapeHtml(item.note || item.type || "残高変更")}</div><div class="tx-date">${escapeHtml(dateLabel(item.date || item.createdAt))}</div></div></div><div class="tx-amount ${positive?"positive":"negative"}">${positive?"+":""}${formatN(amount)} N</div></div>`;
+  }).join("");
+}
+function renderUsers(users=[]){
+  $("usersTable").innerHTML = users.length ? users.map(user=>`<tr><td><strong>${escapeHtml(user.name)}</strong></td><td>${escapeHtml(user.accountNumber)}</td><td><strong>${formatN(user.balance)} N</strong></td><td><span class="status">ACTIVE</span></td></tr>`).join("") : '<tr><td colspan="4" class="empty">口座はありません。</td></tr>';
+}
+function renderProfile(profile){
+  activeProfile=profile;
+  $("welcomeName").textContent="マイアカウント";
+  $("holderName").textContent=profile.name || profile.id || "—";
+  $("holderAccount").textContent=profile.accountNumber || profile.id || "—";
+  $("balanceValue").textContent=formatN(profile.balance);
+  $("roleBadge").textContent="ACCOUNT HOLDER";
+  // 管理者メニューはボタンから開く。実際の権限確認はGAS側の管理者パスワードで行う。
+}
+async function loadDashboard(){
+  const result=await api("dashboard");
+  renderProfile({
+    id: result.id,
+    accountNumber: result.id,
+    balance: result.balance,
+    name: result.id
+  });
+  renderHistory(result.history || []);
+  showBank();
+}
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault(); setError("loginError");
+  $("loginButton").disabled=true; $("loginButton").textContent="ログイン中...";
+  try{
+    const result=await api("login",{id:$("accountNumber").value.trim().toUpperCase(),password:$("password").value});
+    if(!result.token) throw new Error("ログイン応答が正しくありません。");
+    sessionToken=result.token; sessionStorage.setItem("peroSession",sessionToken);
+    await loadDashboard();
+  }catch(error){sessionToken="";sessionStorage.removeItem("peroSession");setError("loginError",error.message || "ログインできませんでした。");}
+  finally{$("loginButton").disabled=false;$("loginButton").textContent="ログイン";}
+});
+$("logoutButton").addEventListener("click",async()=>{
+  try{await api("logout");}catch(_){}
+  sessionToken="";sessionStorage.removeItem("peroSession");activeProfile=null;showLogin();
+});
+$("adminToggleButton").addEventListener("click",()=>{
+  $("adminArea").classList.toggle("hidden");
+});
+
+$("createForm").addEventListener("submit",async event=>{
+  event.preventDefault();setError("createError");
+  const adminPassword=prompt("管理者専用パスワードを入力してください");
+  if(!adminPassword) return;
+  $("createButton").disabled=true;
+  try{
+    const result=await api("adminCreateAccount",{
+      adminPassword,
+      password:$("newPassword").value
+    });
+    $("createForm").reset();
+    setError("createError",`口座を発行しました：${result.id}（初期残高 50 N）`);
+  }catch(error){setError("createError",error.message);}
+  finally{$("createButton").disabled=false;}
+});
+
+$("adjustForm").addEventListener("submit",async event=>{
+  event.preventDefault();setError("adjustError");
+  const adminPassword=prompt("管理者専用パスワードを入力してください");
+  if(!adminPassword) return;
+  $("adjustButton").disabled=true;
+  try{
+    const amount=Number($("adjustAmount").value);
+    if(!Number.isSafeInteger(amount) || amount===0) throw new Error("0以外の整数を入力してください。");
+    const result=await api("adminAdjustBalance",{
+      adminPassword,
+      id:$("targetAccount").value.trim().toUpperCase(),
+      amount,
+      note:$("adjustNote").value.trim() || "管理者による残高変更"
+    });
+    $("adjustForm").reset();
+    setError("adjustError",`残高を更新しました。新しい残高：${formatN(result.balance)} N`);
+    if(activeProfile && activeProfile.id=== $("targetAccount").value.trim().toUpperCase()){
+      await loadDashboard();
+    }
+  }catch(error){setError("adjustError",error.message);}
+  finally{$("adjustButton").disabled=false;}
+});
+
+// 前回ログインのセッションが残っていれば復帰を試みる
+if(sessionToken){
+  loadDashboard().catch(error=>{
+    console.warn(error);sessionToken="";sessionStorage.removeItem("peroSession");showLogin();
+  });
+}
+</script>
+</body>
+</html>
